@@ -1,8 +1,8 @@
 Pub/Sub is the primary feature offered by electron-ipc-bus. Like any other Pub/Sub,  
 the clients can :  
-- ***Subscribe*** to channels
-- ***Publish*** messages to channels
-- ***Unsubcribe*** from channels
+- ***Subscribe*** to a channel
+- ***Publish*** messages to a channel
+- ***Unsubcribe*** from a channel
 
 # Sample Workflow
 ## Context
