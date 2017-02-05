@@ -26,5 +26,8 @@ The request's message is received by the server's process.
 ## Send the result
 The server process the request and then publish the result to the reply channel.  
 ![Request 5](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request5.png)  
-The client receive the result on channel reply channel.
+The client receive the result on the reply channel.
 ![Request 6](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request6.png)  
+## Clean-up
+While the server keep listening on ***/time***, the client unsubscribes from the reply channel.  
+![Request 7](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request7.png)  
