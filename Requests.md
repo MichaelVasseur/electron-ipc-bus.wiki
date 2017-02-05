@@ -41,7 +41,7 @@ const timeRequestListener = (event, ...args) => {
     // Do the processing here
     event.request.resolve(result);
   } catch(e) {
-    event.request.resolve(e);
+    event.request.reject(e);
   }
 };
 ``` 
