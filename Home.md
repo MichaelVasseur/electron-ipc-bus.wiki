@@ -5,7 +5,9 @@ a [Node.js](https://nodejs.org) engine and a [Chromium](https://www.chromium.org
 By the way, with Electron you can built Desktop applications with ***JavaScript*** and ***HTML***.
 
 Electron follows the process model used by Chromium, this means that an application  
-built on Electron will run many specialized processes instead of a single all-in-one process.  
+built on Electron will run many specialized processes instead of a single all-in-one process.
+
+![Image of Yaktocat](https://octodex.github.com/images/yaktocat.png)
 
 - ***Main process (singleton)***  
   The Main process is responsible for UI, I/O and with Electron,  
