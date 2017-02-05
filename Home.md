@@ -1,4 +1,4 @@
-Welcome to the electron-ipc-bus, a safe IPC bus for Electron !
+Welcome to electron-ipc-bus, a safe IPC bus for Electron !
 
 [Electron](http://electron.atom.io/) is an open-source framework, developped by GitHub, that bundles  
 a [Node.js](https://nodejs.org) engine and a [Chromium](https://www.chromium.org/) web browser.  
