@@ -7,7 +7,7 @@ By the way, with Electron you can built Desktop applications with ***JavaScript*
 Electron follows the process model used by Chromium, this means that an application  
 built on Electron will run many specialized processes instead of a single all-in-one process.
 
-![Image of Yaktocat](https://octodex.github.com/images/yaktocat.png)
+![Electron's processes](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Electron_Processes.png)
 
 - ***Main process (singleton)***  
   The Main process is responsible for UI, I/O and with Electron,  
