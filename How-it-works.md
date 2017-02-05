@@ -4,20 +4,13 @@ However, the following constraints must be taken into account :
 - ***The Node instances can't access the Electron IPC***
 - ***The Main process must not be overloaded by the bus activity***
 
-![Bus Internals](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Bus_Internals.png)
+![Bus Internals](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Bus_Internals.png)  
+The bus itself relies on two components :  
+- ***The Bridge***  
+  As said earlier, the sandboxed Renderer processes cannot communicate with any other process than Main.  
+  The Bridge solves this issue : it runs in the Main process and is responsible for Renderer message forwarding. 
 
-As consequence, the bus archicture was 
-As a consequence, a part of the bus miust run in the Main process to let the Renderer processMain process must be part obe involved in the bus operation of the bus
-qsqsqsqss
-qsqsqsqsq
-qSQSQSQS
-qsqS
-QS
-
-
-QSsq
-
-Qsqsqs
-sdsddsd
-
-sdsd
+- ***The Broker***  
+  The Broker is a Node instance that manages all connections and subscriptions to the bus. At low level,  
+  connections are based on sockets. It should be started at soon as possible by the application to make the  
+  bus available early.
