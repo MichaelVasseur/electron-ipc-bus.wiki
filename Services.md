@@ -4,7 +4,9 @@ The ***Service*** object is a server-side object that is associated to an ***imp
 All methods from this instance will be invokable from anywhere in the application via the bus.  
 Moreover, if this instance inherits from  ***EventEmitter***, the service will publish any emitted event.  
 A service is identified by its name. ***NOTE : There should be only one service with a given name***.
-
+# Internals
+![Service's internals](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Service_Internals.png)
+# Example
 For example, we would like to expose the following instance to the bus.
 ```js
 function TimeServiceImpl() {
