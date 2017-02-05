@@ -10,7 +10,7 @@ ipcBroker
   .then(() => connectBusClient(), (e) => handleBrokerError(e));
 ```
 ***NOTE : It is strongly recommended to create the Broker in a dedicated Node instance  
-to avoid Main process overloading.***
+to avoid Main process overloading. See [a relative link](examples/test-app/Main.js)***
 # Create a client in all the processes
 To use the 
 
