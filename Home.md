@@ -38,3 +38,4 @@ messages used internally by Electron and compromise the whole application.
 The ***electron-ipc-bus*** is designed to offer the following benefits :
 - ***One single mechanism to communicate with any process***
 - ***The bus is dedicated to the application. Any other IPC mechanim is hidden***
+- ***Works with sandboxed Renderer processes***
