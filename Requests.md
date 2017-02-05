@@ -4,5 +4,5 @@ It is similar to a HTTP request that is done by a browser to a Web server to
 get an HTML page.
 
 # Workflow
-Let's go back to the application 
+Again, let's consider the following application that runs 3 processes : Main, Renderer and Node.
 
