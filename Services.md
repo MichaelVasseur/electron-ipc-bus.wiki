@@ -1,11 +1,26 @@
 Services ease RPC implementation in an Electron-based application.
 
-The ***Service*** object is a server-side object that is associated to an ***implementation instance***.  
+The ***Service*** object is a server-side object that is associated to an ***exposed instance***.  
 All methods from this instance will be invokable from anywhere in the application via the bus.  
 Moreover, if this instance inherits from  ***EventEmitter***, the service will publish any emitted event.  
 A service is identified by its name. ***NOTE : There should be only one service with a given name***.
 # Internals
-![Service's internals](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Service_Internals.png)
+![Service's internals](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Service_Internals.png)  
+## Making a remote call
+- The service is created
+- The service is started, it subscribes to its call channel (ex: ***/service/time/call*** for the service ***time***).
+- The client send a request on the service's call channel.
+- The service decode the request and execute the given method on the exposed instance.
+- The service send the returned value to the request's reply channel.
+- The client is notified via the promise
+
+## Receiving remote events
+- The service is started, it overloads the exposed instance's emit() method to intercept emitted events
+- The proxy is created, it subscribes to the service's event channel (ex: ***/service/time/event*** for the service ***time***).
+- The exposes instance emits event
+- The service intercept the emitted event and send it on service's event channel
+- The exposed instance emit the event : related server-side listeners are invoked
+- The proxy receive the event and emit it : related client-side listeners are invoked.
 # Example
 For example, we would like to expose the following instance to the bus.
 ```js
