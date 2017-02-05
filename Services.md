@@ -1,8 +1,9 @@
-Services allows a client to remotely call methods from an object that runs in another process, the ***service***.  
-This is a way to implement [RPC](https://fr.wikipedia.org/wiki/Remote_procedure_call) in an Electron-based application.
+Services allows a client to remotely call methods from an object that runs in another process,  
+the ***service***. This is a way to implement [RPC](https://fr.wikipedia.org/wiki/Remote_procedure_call) in an Electron-based application.  
 This feature heavily relies on ***Requests***.
 
-
+# Setup the service
+In the sample application that deals with the time, let's create a service give time information.
 This is the (. from asynchronously get a specific data from a 3rd party.  
 Basically, the Request uses the Pub/Sub to send the query and get its result.  
 It is similar to a HTTP request that is done by a browser to a Web server to  
