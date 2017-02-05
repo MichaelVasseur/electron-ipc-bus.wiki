@@ -42,4 +42,4 @@ The ***electron-ipc-bus*** is designed to offer the following benefits :
 - ***The bus is dedicated to the application. Any other IPC mechanim is hidden***
 - ***Works with sandboxed Renderer processes***
 
-![Processes with bus](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Processes_with_bus.png)
+![Processes with bus](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Processes_with_Bus.png)
