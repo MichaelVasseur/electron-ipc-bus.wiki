@@ -5,4 +5,12 @@ get an HTML page.
 
 # Workflow
 Again, let's consider the following application that runs 3 processes : Main, Renderer and Node.
+![PubSub 1](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/PubSub1.png)  
 
+## The listener
+In the previous example, the time is published by the Node instance on the channel ***/time***.  
+The Renderer process needs to subscribe to this channel to get information related to the time.  
+However, the Renderer process must wait the next publication to get time information. It would  
+be great to be able to ask the Node instance to send back the time information when it is required.
+
+To do so, the Node instance would need to listen for requests on a specified channel, ***/time*** for instance.
