@@ -15,12 +15,16 @@ To do so, the Node instance would need to listen for requests on a specified cha
 ![Request 1](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request1.png)
 ## Setup the client
 The client needs to get back the result from the server. To do so, it subscribes to a randomly generated  
-channel (here ***/reply/4qsd654e***).  
+channel (here ***/reply/4qsd654e***), this is the ***reply channel***.  
 ![Request 2](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request2.png)
 ## Send the request
 The client publishes the request message on channel ***/time***. The message tells the server to publish the  
-result on the channel ***/reply/4qsd654e***.  
+result on the given reply channel (***/reply/4qsd654e***).  
 ![Request 3](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request3.png)  
 The request's message is received by the server's process.
 ![Request 4](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request4.png)
 ## Send the result
+The server process the request and then publish the result to the reply channel.  
+![Request 5](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request5.png)  
+The client receive the result on channel reply channel.
+![Request 6](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request6.png)  
