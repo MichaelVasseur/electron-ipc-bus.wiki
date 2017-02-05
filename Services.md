@@ -5,7 +5,7 @@ All methods from this instance will be invokable from anywhere in the applicatio
 Moreover, if this instance inherits from  ***EventEmitter***, the service will publish any emitted event.  
 A service is identified by its name. ***NOTE : There should be only one service with a given name***.
 
-For example, we would like to expose the following object to the bus.
+For example, we would like to expose the following instance to the bus.
 ```js
 function TimeServiceImpl() {
     EventEmitter.call(this);
@@ -18,11 +18,24 @@ function TimeServiceImpl() {
 }
 const timeServiceImpl = new TimeServiceImpl();
 ```
-See below how to create nd start the related service :
+To make this instance exposed :
 ```js
 const timeService = ipcBusApi.CreateIpcBusService(ipcBusClient, 'time', timeServiceImpl);
 timeService.start();
 ```
-
-# Client-sides
-To access a service, the client creates a proxy with the desired service's name.
+To connect to this instance :
+```js
+const timeServiceProxy = ipcBusApi.CreateIpcBusServiceProxy(ipcBusClient, 'time', 500);
+```
+To call the ***getCurrent()*** method :
+```js
+timeServiceProxy
+  .call('getCurrent', 'I am the Source !')
+  .then(
+     (currentTime) => console.log(`Current time = ${currentTime}`),
+     (err) => console.error(`Time service returned error : ${err}`));
+```
+To listen to ***currentTime*** event :
+```js
+timeServiceProxy.on('currentTime', () => console.log(`<MAIN> Received 'currentTime' event from Time service`));
+```
