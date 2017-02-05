@@ -23,7 +23,7 @@ ipcBusClient.addListener('/time', timeRequestListener);
 ```js
 ipcBusClient
   .request('/time', arg0, arg1, ..., argN)
-  .then((result) => processTime(result), (e) => handleTimeError(e));
+  .then(...);
 ``` 
 The client needs to get back the result from the server. To do so, it subscribes to a randomly generated  
 channel (here ***/reply/4qsd654e***), this is the ***reply channel***.  
@@ -34,9 +34,24 @@ result on the given reply channel (***/reply/4qsd654e***).
 The request's message is received by the server's process.  
 ![Request 4](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request4.png)
 ## Send the result
-The server process the request and then publish the result to the reply channel.  
+The server process the request and then publish the result to the reply channel.
+```js
+const timeRequestListener = (event, ...args) => {
+  try {
+    // Do the processing here
+    event.request.resolve(result);
+  } catch(e) {
+    event.request.resolve(e);
+  }
+};
+``` 
 ![Request 5](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request5.png)  
 The client receive the result on the reply channel.
+```js
+ipcBusClient
+  .request(...)
+  .then((result) => processTime(result), (e) => handleTimeError(e));
+``` 
 ![Request 6](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request6.png)  
 ## Clean-up
 While the server keep listening on ***/time***, the client unsubscribes from the reply channel.  
