@@ -1,7 +1,6 @@
 Please follow the steps below to make the bus operational in your application.
 
 # Create the Broker
-
 ```js
 const ipcBusApi = require('electron-ipc-bus');
 const ipcBroker = ipcBusApi.CreateIpcBusBroker();
