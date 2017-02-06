@@ -7,8 +7,8 @@ However, the following constraints must be taken into account :
 ![Bus Internals](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Bus_Internals.png)  
 The bus itself relies on two components :  
 - ***The Bridge***  
-  As said earlier, the sandboxed ***Renderer*** processes cannot communicate with any other process than ***Main*** process.  
-  The ***Bridge*** solves this issue : it runs in the ***Main*** process and is responsible for ***Renderer*** message forwarding. 
+  As said earlier, the sandboxed ***Renderer*** processes cannot communicate with any other process than ***Main*** process. The ***Bridge*** solves this issue : it runs in the ***Main*** process and is  
+responsible for ***Renderer*** message forwarding.
 
 - ***The Broker***  
   The Broker is a Node instance that manages all connections and subscriptions to the bus. At low level,  
