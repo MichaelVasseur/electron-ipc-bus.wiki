@@ -12,5 +12,5 @@ responsible for ***Renderer*** message forwarding.
 
 - ***The Broker***  
   The Broker is an object that should run in its own ***Node*** instance. It manages all connections  
-  and subscriptions to the bus. At low level, connections are based on sockets. It should be started at soon as possible by the application to make the  
-  bus available early.
+  and subscriptions to the bus. At low level, connections are based on sockets. It should be started at soon as possible  
+  by the application to make the bus available early.
