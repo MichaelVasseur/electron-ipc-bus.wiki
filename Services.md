@@ -21,6 +21,7 @@ A service is identified by its name. ***NOTE : There should be only one service 
 - The service intercepts the emitted event and sends it on service's event channel
 - The exposed instance emits the event : related server-side listeners are invoked
 - The proxy receives the event and emits it : related client-side listeners are invoked.
+
 # Example
 For example, we would like to expose the following instance to the bus.
 ```js
