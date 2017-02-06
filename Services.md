@@ -1,4 +1,4 @@
-Services ease RPC implementation in an Electron-based application.
+Services ease [RPC](https://en.wikipedia.org/wiki/Remote_procedure_call) implementation in an Electron-based application.
 
 The ***Service*** object is a server-side object that is associated to an ***exposed instance***.  
 All methods from this instance will be invokable from anywhere in the application via the bus.  
