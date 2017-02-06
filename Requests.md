@@ -24,8 +24,8 @@ ipcBusClient
   .request('/time', arg0, arg1, ..., argN)
   .then(...);
 ``` 
-The client needs to get back the result from the server. To do so, it subscribes to a randomly generated  
-channel (here ***/reply/4qsd654e***), this is the ***reply channel***.  
+The client needs to get back the result from the server. To do so, it subscribes to a randomly  
+generated channel (here ***/reply/4qsd654e***), this is the ***reply channel***.  
 ![Request 2](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request2.png)  
 The client publishes the request message on channel ***/time***. The message tells the server to publish the  
 result on the given reply channel (***/reply/4qsd654e***).  
