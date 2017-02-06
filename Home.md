@@ -1,8 +1,8 @@
 Welcome to electron-ipc-bus, a safe IPC bus for Electron !
 
-[Electron](http://electron.atom.io/) is an open-source framework, developped by GitHub, that bundles  
-a [Node.js](https://nodejs.org) engine and a [Chromium](https://www.chromium.org/) web browser.  
-By the way, with Electron you can built Desktop applications with ***JavaScript*** and ***HTML***.
+[Electron](http://electron.atom.io/) is an open-source framework, developped by GitHub, that bundles a [Node.js](https://nodejs.org) engine  
+and a [Chromium](https://www.chromium.org/) web browser. By the way, with Electron you can built Desktop applications  
+with ***JavaScript*** and ***HTML***.
 
 Electron follows the process model used by Chromium, this means that an application  
 built on Electron will run many specialized processes instead of a single all-in-one process.
@@ -10,9 +10,8 @@ built on Electron will run many specialized processes instead of a single all-in
 ![Electron's processes](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Electron_Processes.png)
 
 - ***Main process (singleton)***  
-  The Main process is responsible for UI, I/O and with Electron,  
-  it is also a Node instance that runs the application's main program.  
-  The [Electron's API](http://electron.atom.io/docs/api/) is available.  
+  The Main process is responsible for UI, I/O and with Electron, it is also a Node instance  
+  that runs the application's main program. The [Electron's API](http://electron.atom.io/docs/api/) is available.  
   
 - ***Renderer processes***  
   Renderer processes are responsible to handle rendering and JavaScript execution related  
