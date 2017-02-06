@@ -33,7 +33,7 @@ the result on the given reply channel (***/reply/4qsd654e***).
 The request's message is received by the server's process.  
 ![Request 4](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request4.png)
 ## Send the result
-The server process the request and then publish the result to the reply channel.
+The server processes the request and then publishes the result to the reply channel.
 ```js
 const timeRequestListener = (event, ...args) => {
   try {
@@ -45,7 +45,7 @@ const timeRequestListener = (event, ...args) => {
 };
 ``` 
 ![Request 5](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request5.png)  
-The client receive the result on the reply channel.
+The client receives the result on the reply channel.
 ```js
 ipcBusClient
   .request(...)
@@ -53,5 +53,5 @@ ipcBusClient
 ``` 
 ![Request 6](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request6.png)  
 ## Clean-up
-While the server keep listening on ***/time***, the client unsubscribes from the reply channel.  
+While the server keeps listening on ***/time***, the client unsubscribes from the reply channel.  
 ![Request 7](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/Request7.png)  
