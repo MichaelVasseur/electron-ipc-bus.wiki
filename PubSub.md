@@ -2,7 +2,7 @@ Pub/Sub is the primary feature offered by electron-ipc-bus. Like any other Pub/S
 the clients can :  
 - ***Subscribe*** to a channel
 - ***Publish*** messages to a channel
-- ***Unsubcribe*** from a channel
+- ***Unsubscribe*** from a channel
 
 # Sample Workflow
 ## Context
@@ -10,7 +10,7 @@ Let's consider the following application that runs 3 processes : Main, Renderer 
 ![PubSub 1](https://raw.githubusercontent.com/MichaelVasseur/electron-ipc-bus/master/doc/PubSub1.png)  
 NOTE : The Broker is not shown as it doesn't execute application specific code.
 ## Subscribe
-The Renderer process needs to get information on the time. To receive such information, it subscribes  
+The Renderer process needs to get information on the time. To receive such information, it subscribes 
 to the channel ***/time***.
 ```js
 const myListener = (event, ...args) => {
